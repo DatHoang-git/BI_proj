@@ -1,6 +1,6 @@
 expression shipping_rates = ```
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \shipping_rates.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\shipping_rates.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 		    #"Changed Type with Locale" 
 		    = Table.TransformColumnTypes(#"Promoted Headers", 
@@ -25,11 +25,11 @@ expression shipping_rates = ```
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 
 expression trade_flows = ```
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \trade_flows.csv"),[Delimiter=",", Columns=11, Encoding=1258, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\trade_flows.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", 
 		        {
@@ -54,7 +54,7 @@ expression trade_flows = ```
 
 expression tariff_timeline =
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \tariff_timeline.csv"),[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\tariff_timeline.csv"),[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"tariff_id", type text}, {"date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"imposing_country", type text}, {"target_country", type text}, {"policy_name", type text}, {"tariff_rate_pct", Int64.Type}, {"estimated_value_usd_bn", Int64.Type}, {"description", type text}, {"is_trump_1_0", Int64.Type}, {"is_biden", Int64.Type}, {"is_trump_2_0", Int64.Type}, {"is_retaliation", Int64.Type}, {"is_section_232", Int64.Type}, {"is_section_301", Int64.Type}, {"is_ieepa", Int64.Type}})
 		in
@@ -64,11 +64,11 @@ expression tariff_timeline =
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 
 expression port_congestion =
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \port_congestion.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\port_congestion.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"week_start", type date}, {"year", Int64.Type}, {"port", type text}, {"country", type text}, {"region", type text}, {"throughput_teu_mn", Int64.Type}, {"vessels_at_anchor", Int64.Type}, {"avg_wait_days", Int64.Type}, {"congestion_index", Int64.Type}, {"port_utilization_pct", Int64.Type}, {"berth_delay_hrs", Int64.Type}})
 		in
@@ -78,11 +78,11 @@ expression port_congestion =
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 
 expression industry_exposure = ```
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \industry_exposure.csv"),[Delimiter=",", Columns=15, Encoding=1258, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\industry_exposure.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 		    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", 
 		        {
@@ -110,14 +110,13 @@ expression industry_exposure = ```
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 
 expression disruption_events =
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \disruption_events.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\disruption_events.csv"),[Delimiter=",", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"year", type number}, {"duration_days", Int64.Type}, {"bdi_shock_pct", Int64.Type}, {"freight_rate_shock_pct", type number}, {"recovery_months", type number}}),
-		    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"gdp_impact_pct", type number}, {"trade_volume_impact_pct", type number}}, "en-US"),
+		    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"year", Int64.Type}, {"duration_days", Int64.Type}, {"bdi_shock_pct", type number}, {"freight_rate_shock_pct", type number}, {"gdp_impact_pct", type number}, {"trade_volume_impact_pct", type number}, {"recovery_months", type number}}, "en-US"),
 		    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"is_pandemic", Int64.Type}, {"is_geopolitical", Int64.Type}, {"is_natural", Int64.Type}, {"is_financial", Int64.Type}, {"straits_affected", Int64.Type}, {"port_closure", Int64.Type}}),
 		    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"is_pandemic", type logical}, {"is_geopolitical", type logical}, {"is_natural", type logical}, {"is_financial", type logical}, {"straits_affected", type logical}, {"port_closure", type logical}})
 		in
@@ -131,7 +130,7 @@ expression disruption_events =
 
 expression commodity_prices_supply_chain =
 		let
-		    Source = Csv.Document(File.Contents("DataFolder & \commodity_prices_supply_chain.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    Source = Csv.Document(File.Contents(DataFolder & "\commodity_prices_supply_chain.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"commodity", type text}, {"category", type text}, {"unit", type text}, {"currency", type text}, {"price", Int64.Type}})
 		in
@@ -141,7 +140,7 @@ expression commodity_prices_supply_chain =
 
 	annotation PBI_NavigationStepName = Navigation
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 
 expression 'trade_flows (2)' =
 		let
@@ -160,7 +159,7 @@ expression F_DisruptionEvent_temp =
 		let
 		    Source = Table.AddColumn(disruption_events, "k_date", each Date.Year([date]) * 10000
 		    + Date.Month([date]) * 100
-		    + Date.Day([date])),
+		    + Date.Day([date]), Int64.Type),
 		    #"Removed Columns" = Table.RemoveColumns(Source,{"date", "year"}),
 		    #"Merged Queries" = Table.NestedJoin(#"Removed Columns", {"severity"}, D_Severity, {"severity"}, "D_Severity", JoinKind.LeftOuter),
 		    #"Expanded D_Severity" = Table.ExpandTableColumn(#"Merged Queries", "D_Severity", {"k_severity"}, {"D_Severity.k_severity"}),
@@ -172,6 +171,130 @@ expression F_DisruptionEvent_temp =
 		in
 		    #"Removed Columns2"
 	lineageTag: cf537756-999c-412e-a06a-0692a8cb5130
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression DataFolder = "C:\Users\datdo\OneDrive\Desktop\BI_proj\data" meta [IsParameterQuery=true, List={"C:\Users\datdo\OneDrive\Desktop\BI_proj\data", "C:\Users\datdo\OneDrive\Desktop\BI_proj\clean_baseline_copy\data", "D:\keepskyclear.Obsidian\3_Assets\BI\proj\global-supply-chain-and-trade-disruption-25"}, DefaultValue="C:\Users\datdo\OneDrive\Desktop\BI_proj\data", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 76d1c798-6043-4cc4-84bb-44c34161b09d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression F_P4_val =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "\part4_backtest_predictions.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"k_date", Int64.Type},{"date", type date}, {"actual", type number}, {"ensemble_pred", type number}, {"lgbm_pred", type number}, {"xgb_pred", type number}, {"naive_pred", type number}, {"residual", type number}, {"period_type", type text}
+		    }, "en-US"),
+		    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"residual", "error"}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"ensemble_pred", "error"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Columns", "lgbm_err", each [actual] - [lgbm_pred]),
+		    #"Added Custom1" = Table.AddColumn(#"Added Custom", "xgb_err", each [actual] - [xgb_pred]),
+		    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "naive_err", each [actual] - [naive_pred]),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom2",{"lgbm_err", "xgb_err", "naive_err"})
+		in
+		    #"Removed Columns1"
+	lineageTag: 6e6e56df-001b-4674-b106-9239a595c100
+	queryGroup: Data\Unused
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression F_P4_metrics =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "\part4_model_metrics.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"model_name", type text},{"split", type text},{"mae", type number},{"rmse", type number},{"mape_pct", type number},{"r2", type number}}, "en-US"),
+		    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each ([model_name] <> "Ensemble Residual"))
+		in
+		    #"Filtered Rows"
+	lineageTag: 9a7665fb-39b4-441a-9a18-86a138b7a34c
+	queryGroup: Data\Unused
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression F_P4_SHAP_global =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "\part4_shap_global.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {
+		        {"feature_name", type text},
+		        {"mean_abs_shap", type number},
+		        {"direction", type text}
+		    }, "en-US"),
+		    LabelMap = [
+		        container_rate_lag1 = "Container Rate (t-1)",
+		        container_rate_lag2 = "Container Rate (t-2)",
+		        container_rate_lag3 = "Container Rate (t-3)",
+		        container_rate_lag12 = "Container Rate (t-12)",
+		        container_rate_roll_mean_3 = "Container 3M Mean",
+		        container_rate_roll_std_3 = "Container 3M Std",
+		        container_yoy_pct_lag1 = "Container YoY % (t-1)",
+		        baltic_dry_index_lag1 = "Baltic Dry Index (t-1)",
+		        bdi_mom_change_pct_lag1 = "BDI MoM % (t-1)",
+		        air_cargo_rate_lag1 = "Air Cargo $/kg (t-1)",
+		        tanker_rate_lag1 = "Tanker Aframax (t-1)",
+		        bulk_carrier_rate_lag1 = "Handysize Bulk (t-1)",
+		        on_time_delivery_pct_lag1 = "On-Time Delivery % (t-1)",
+		        supply_chain_pressure_lag1 = "SC Pressure Index (t-1)",
+		        month_sin = "Seasonality (sin)",
+		        month_cos = "Seasonality (cos)"
+		    ],
+		    #"Added Label" = Table.AddColumn(#"Changed Type", "feature_label", each Record.FieldOrDefault(LabelMap, [feature_name], [feature_name]), type text),
+		    #"Added Anchor" = Table.AddColumn(#"Added Label", "is_anchor", each if [feature_name] = "container_rate_lag1" then 1 else 0, Int64.Type)
+		in
+		    #"Added Anchor"
+	lineageTag: cca534ff-c444-4cd4-a7c0-21a4151be2d0
+	queryGroup: Data\Unused
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression F_P4_SHAP_local =
+		let
+		    Source = Csv.Document(File.Contents(DataFolder & "\part4_shap_local.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {
+		        {"k_date", Int64.Type},
+		        {"date", type date},
+		        {"feature_name", type text},
+		        {"feature_value", type number},
+		        {"shap_value", type number},
+		        {"base_value", type number},
+		        {"predicted_value", type number}
+		    }, "en-US"),
+		    #"Added YearMonth" = Table.AddColumn(#"Changed Type", "year_month", each Date.ToText([date], "yyyy-MM"), type text),
+		    LabelMap = [
+		        container_rate_lag1 = "Container Rate (t-1)",
+		        container_rate_lag2 = "Container Rate (t-2)",
+		        container_rate_lag3 = "Container Rate (t-3)",
+		        container_rate_lag12 = "Container Rate (t-12)",
+		        container_rate_roll_mean_3 = "Container 3M Mean",
+		        container_rate_roll_std_3 = "Container 3M Std",
+		        container_yoy_pct_lag1 = "Container YoY % (t-1)",
+		        baltic_dry_index_lag1 = "Baltic Dry Index (t-1)",
+		        bdi_mom_change_pct_lag1 = "BDI MoM % (t-1)",
+		        air_cargo_rate_lag1 = "Air Cargo $/kg (t-1)",
+		        tanker_rate_lag1 = "Tanker Aframax (t-1)",
+		        bulk_carrier_rate_lag1 = "Handysize Bulk (t-1)",
+		        on_time_delivery_pct_lag1 = "On-Time Delivery % (t-1)",
+		        supply_chain_pressure_lag1 = "SC Pressure Index (t-1)",
+		        month_sin = "Seasonality (sin)",
+		        month_cos = "Seasonality (cos)"
+		    ],
+		    #"Added Label" = Table.AddColumn(#"Added YearMonth", "feature_label", each Record.FieldOrDefault(LabelMap, [feature_name], [feature_name]), type text),
+		    #"Added Anchor" = Table.AddColumn(#"Added Label", "is_anchor", each if [feature_name] = "container_rate_lag1" then 1 else 0, Int64.Type)
+		in
+		    #"Added Anchor"
+	lineageTag: ba966bf4-8172-4c61-9465-61ce2370b19b
+	queryGroup: Data\Unused
 
 	annotation PBI_NavigationStepName = Navigation
 

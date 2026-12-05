@@ -1,0 +1,133 @@
+table P4_DecisionMatrix
+	lineageTag: 66791a94-23d4-4361-b4f7-34b8ddfd2512
+
+	measure 'Khoảng rủi ro Q1' = FORMAT([p10], "$#,##0") & " - " & FORMAT([p90], "$#,##0")
+		lineageTag: 6e36a9dd-a865-4837-b532-83c1f9be05fe
+
+	measure p10 = CALCULATE(MAX(P4_DecisionMatrix[usd_p10]) , P4_DecisionMatrix[is_current_cell] = 1)
+		lineageTag: 71899ebc-5070-4e08-bc63-04440bc60bae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure p90 = CALCULATE(MAX(P4_DecisionMatrix[usd_p90]), P4_DecisionMatrix[is_current_cell] = 1)
+		lineageTag: d0b79d32-4162-435e-8ac5-42ccc2b87eee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'mức giảm' = [P4 Giá hiện tại] - [p10]
+		lineageTag: 3bd0193c-e83f-4df8-b797-8f0c8a76de6f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'mức tăng' = [p90] - [P4 Giá hiện tại]
+		lineageTag: b2617f24-62b7-495f-b5f2-98d22560e8bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_bucket
+		dataType: string
+		lineageTag: 59781274-2378-48ec-bc88-b66ff7be9d0d
+		summarizeBy: none
+		sourceColumn: price_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column air_regime
+		dataType: string
+		lineageTag: ecb75c52-b553-4c92-a32c-d0cdbf5afadc
+		summarizeBy: none
+		sourceColumn: air_regime
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 79e2a078-0cb9-4a15-b17c-e65ea1b0c32a
+		summarizeBy: none
+		sourceColumn: n_months
+
+		annotation SummarizationSetBy = User
+
+	column p10_fwd3
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2406c982-f5af-4cd5-812c-9e74cbd5cc3f
+		summarizeBy: none
+		sourceColumn: p10_fwd3
+
+		annotation SummarizationSetBy = User
+
+	column p50_fwd3
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4d978883-2349-4bca-b08a-250ace33865a
+		summarizeBy: none
+		sourceColumn: p50_fwd3
+
+		annotation SummarizationSetBy = User
+
+	column p90_fwd3
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 407e2380-7b9c-46fc-8df7-6bf287ebd20c
+		summarizeBy: none
+		sourceColumn: p90_fwd3
+
+		annotation SummarizationSetBy = User
+
+	column usd_p10
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 64786b46-0de3-4260-a06a-582f759d879c
+		summarizeBy: none
+		sourceColumn: usd_p10
+
+		annotation SummarizationSetBy = User
+
+	column usd_p90
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 211e4702-021e-4617-bc27-838ae2e36edb
+		summarizeBy: none
+		sourceColumn: usd_p90
+
+		annotation SummarizationSetBy = User
+
+	column contract_action
+		dataType: string
+		lineageTag: 3711d8eb-ba78-4604-88ac-32b3642bc965
+		summarizeBy: none
+		sourceColumn: contract_action
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current_cell
+		dataType: int64
+		formatString: 0
+		lineageTag: cea4bec4-33f6-4e4b-88fe-2d803f58644e
+		summarizeBy: none
+		sourceColumn: is_current_cell
+
+		annotation SummarizationSetBy = User
+
+	partition P4_DecisionMatrix = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\P4_DecisionMatrix.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {
+				        {"price_bucket", type text}, {"air_regime", type text}, {"n_months", Int64.Type},
+				        {"p10_fwd3", type number}, {"p50_fwd3", type number}, {"p90_fwd3", type number},
+				        {"usd_p10", type number}, {"usd_p90", type number}, {"contract_action", type text},
+				        {"is_current_cell", Int64.Type}
+				    }, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

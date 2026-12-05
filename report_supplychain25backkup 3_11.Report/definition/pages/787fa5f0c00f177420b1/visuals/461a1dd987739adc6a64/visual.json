@@ -4,10 +4,10 @@
   "position": {
     "x": 614.224924012158,
     "y": 0,
-    "z": 2,
+    "z": 2000,
     "height": 541.27659574468089,
     "width": 803.89057750759878,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -321,20 +321,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "e0f5ffce77108fcf8d10",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "F_BilateralTradeFlow"
-              }
-            },
-            "Property": "period_trade_growth_pct"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

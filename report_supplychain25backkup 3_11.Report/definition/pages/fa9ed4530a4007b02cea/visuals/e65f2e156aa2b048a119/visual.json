@@ -4,10 +4,10 @@
   "position": {
     "x": 1057.7507598784193,
     "y": 0,
-    "z": 3,
+    "z": 2000,
     "height": 515.015197568389,
     "width": 862.24924012158056,
-    "tabOrder": 3
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -765,42 +765,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9271d9fe39c64d7a5d6b",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Resilience_Score"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f93881196854a2c3d6eb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D_Industry"
-              }
-            },
-            "Property": "k_industry"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

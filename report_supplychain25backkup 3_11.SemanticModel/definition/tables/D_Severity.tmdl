@@ -6,6 +6,9 @@ table D_Severity
 		lineageTag: 74dd3f57-54e1-43a4-b63e-5d79af653978
 		summarizeBy: none
 		sourceColumn: severity
+		sortByColumn: severity_rank
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

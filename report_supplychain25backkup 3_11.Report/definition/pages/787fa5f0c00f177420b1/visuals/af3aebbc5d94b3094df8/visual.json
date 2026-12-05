@@ -4,10 +4,10 @@
   "position": {
     "x": 1418.1155015197569,
     "y": 0,
-    "z": 4,
+    "z": 4000,
     "height": 541.39358571499827,
     "width": 502.57668711656441,
-    "tabOrder": 4
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "donutChart",
@@ -463,37 +463,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5317535887f665ced893",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "F_BilateralTradeFlow"
-              }
-            },
-            "Property": "tariff_tier"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "9417707f1ff282305ba3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "F_BilateralTradeFlow"
-              }
-            },
-            "Property": "total_tariff_cost_bn"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -78,6 +78,61 @@ table F_BilateralTradeFlow
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4b0ec32c-fde5-4d5b-a3d8-3cbd8fe41877
 
+	measure 'Import Value ($B)' =
+			
+			CALCULATE(
+			    [total_trade_value_bn],
+			    USERELATIONSHIP(F_BilateralTradeFlow[k_importer], D_TradingEntity[k_trading_entity])
+			)
+		displayFolder: 3B
+		lineageTag: 9ac65e72-d809-4b9a-912b-070cffe5beb7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Export Value ($B)' = [total_trade_value_bn]
+		displayFolder: 3B
+		lineageTag: bb3f7a1e-c65b-4dd6-b061-2cf00a2fc844
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Tổng giá trị thương mại song phương' = IF(ISBLANK([Export Value ($B)]) && ISBLANK([Import Value ($B)]), BLANK(), COALESCE([Export Value ($B)], 0) + COALESCE([Import Value ($B)], 0))
+		displayFolder: 3B
+		lineageTag: 5e553627-ec5a-4af6-85a2-59308ad2c152
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'cán cân (xuất - nhập)' = [Export Value ($B)] - [Import Value ($B)]
+		displayFolder: 3B
+		lineageTag: 8b5d7e23-4ae7-4f90-ace5-d36b3c0aa18c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected 3B Matrix Value' =
+			SWITCH(
+				SELECTEDVALUE(P_3B_MatrixMetric[Metric Order], 0),
+				0, [importer_market_share_pct],
+				1, AVERAGE(F_BilateralTradeFlow[concentration_risk]),
+				[importer_market_share_pct]
+			)
+		lineageTag: f3b20000-0001-4000-8000-000000000001
+
+		formatStringDefinition =
+				SWITCH(
+					SELECTEDVALUE(P_3B_MatrixMetric[Metric Order], 0),
+					0, "0.0%",
+					1, "0.00",
+					"0.0%"
+				)
+
+	measure 'Selected 3B Matrix Title' =
+			SWITCH(
+				SELECTEDVALUE(P_3B_MatrixMetric[Metric Order], 0),
+				0, "Thị phần nhập khẩu (%)",
+				1, "Rủi ro tập trung nguồn cung",
+				"Thị phần nhập khẩu (%)"
+			)
+		lineageTag: f3b20000-0002-4000-8000-000000000001
+
 	column trade_category
 		dataType: string
 		lineageTag: 5e23a3f3-95be-4b8b-8ded-5c53db15b672
@@ -107,7 +162,7 @@ table F_BilateralTradeFlow
 	column yoy_growth_pct
 		dataType: double
 		lineageTag: e0a4bf91-9922-4c57-aee6-c2fb8badd50a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: yoy_growth_pct
 
 		annotation SummarizationSetBy = Automatic
@@ -117,7 +172,7 @@ table F_BilateralTradeFlow
 	column effective_tariff_rate_pct
 		dataType: double
 		lineageTag: 2e833125-d366-4209-b85e-60c4ee0261f7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: effective_tariff_rate_pct
 
 		annotation SummarizationSetBy = Automatic
@@ -127,7 +182,7 @@ table F_BilateralTradeFlow
 	column trade_active
 		dataType: double
 		lineageTag: eb29746a-59f2-4052-8c36-2be01686b916
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: trade_active
 
 		annotation SummarizationSetBy = Automatic
@@ -137,7 +192,7 @@ table F_BilateralTradeFlow
 	column supply_chain_integrated
 		dataType: double
 		lineageTag: f6069747-79b2-47d2-a986-b674db191f56
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: supply_chain_integrated
 
 		annotation SummarizationSetBy = Automatic
@@ -147,7 +202,7 @@ table F_BilateralTradeFlow
 	column concentration_risk
 		dataType: double
 		lineageTag: 522f3bd0-8736-4fa3-8bdc-817f530a4dc7
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: concentration_risk
 
 		annotation SummarizationSetBy = Automatic
@@ -155,7 +210,8 @@ table F_BilateralTradeFlow
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column k_date
-		dataType: double
+		dataType: int64
+		formatString: 0
 		lineageTag: b3f6e36b-fd6f-46f9-a0ba-6f6ed06c43b2
 		summarizeBy: none
 		sourceColumn: k_date
@@ -177,7 +233,7 @@ table F_BilateralTradeFlow
 		dataType: int64
 		formatString: 0
 		lineageTag: bbc6dec4-b79f-4f36-814c-fde601b3212a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: k_importer
 
 		annotation SummarizationSetBy = Automatic
@@ -241,7 +297,7 @@ table F_BilateralTradeFlow
 				let
 				    Source = trade_flows,
 				    #"Inserted Multiplication" = Table.AddColumn(Source, "Multiplication", each [year] * 10000, type number),
-				    #"Inserted Addition" = Table.AddColumn(#"Inserted Multiplication", "Addition", each [Multiplication] + 101, type number),
+				    #"Inserted Addition" = Table.AddColumn(#"Inserted Multiplication", "Addition", each [Multiplication] + 101, Int64.Type),
 				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Addition",{"Multiplication"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Addition", "k_date"}}),
 				    #"Removed Columns1" = Table.RemoveColumns(#"Renamed Columns",{"year"}),

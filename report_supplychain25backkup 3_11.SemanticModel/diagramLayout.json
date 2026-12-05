@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 1650.3291154167382,
-        "y": 346.69595422076657
+        "x": 1384.3871961005932,
+        "y": 733.33333333333337
       },
       "nodes": [
         {
           "location": {
-            "x": 2687.2620615939095,
-            "y": 628.363620488821
+            "x": 2545.8135362187559,
+            "y": 1261.3216450233572
           },
           "nodeIndex": "D_Date",
           "nodeLineageTag": "1b4e06d9-a547-4213-992d-8d1ea85997bd",
@@ -19,12 +19,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 10
+          "zIndex": 12
         },
         {
           "location": {
-            "x": 3096.5999976815451,
-            "y": 325.1650256675988
+            "x": 2948.4876470065947,
+            "y": 1000.7204653667517
           },
           "nodeIndex": "D_DisruptionType",
           "nodeLineageTag": "e04a2f64-b6c2-4458-8431-5fb16c097a2e",
@@ -32,12 +32,12 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 1990.5851994636316,
-            "y": 1010.024803443667
+            "x": 2605.9482291357117,
+            "y": 1641.0993597591466
           },
           "nodeIndex": "D_Industry",
           "nodeLineageTag": "704aa2d5-b445-4ece-af33-cbd652b62c38",
@@ -45,12 +45,12 @@
             "height": 145,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 3323.8345757412781,
-            "y": 1187.4527439966796
+            "x": 3304.3656266122089,
+            "y": 1618.7877678185025
           },
           "nodeIndex": "D_TradingEntity",
           "nodeLineageTag": "c9d2cd3d-72e9-4641-bd64-46f749d2cc71",
@@ -58,54 +58,15 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 3
-        },
-        {
-          "location": {
-            "x": 2314.7854095783177,
-            "y": 556.93918679478315
-          },
-          "nodeIndex": "F_MonthlySupplyChainCondition",
-          "nodeLineageTag": "9990bf8f-56ea-4fc5-9562-47e41340c10b",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 4
-        },
-        {
-          "location": {
-            "x": 3356.7353776608788,
-            "y": 914.18447011576359
-          },
-          "nodeIndex": "D_Region",
-          "nodeLineageTag": "ef519d31-0fbc-4228-822d-acfb88912c4e",
-          "size": {
-            "height": 128,
-            "width": 234
-          },
-          "zIndex": 5
-        },
-        {
-          "location": {
-            "x": 2594.7555698578908,
-            "y": 333.67831768470046
-          },
-          "nodeIndex": "D_Severity",
-          "nodeLineageTag": "0f21fbda-18eb-4013-a7f4-b67754e29846",
-          "size": {
-            "height": 152,
-            "width": 234
-          },
           "zIndex": 6
         },
         {
           "location": {
-            "x": 2896.8919124041995,
-            "y": 1006.3100674694688
+            "x": 2199.6255525358165,
+            "y": 1194.5721989286858
           },
-          "nodeIndex": "F_BilateralTradeFlow",
-          "nodeLineageTag": "67c0bb3f-6846-46cf-8778-23e75279a04c",
+          "nodeIndex": "F_MonthlySupplyChainCondition",
+          "nodeLineageTag": "9990bf8f-56ea-4fc5-9562-47e41340c10b",
           "size": {
             "height": 300,
             "width": 234
@@ -114,8 +75,47 @@
         },
         {
           "location": {
-            "x": 2391.0664449802221,
-            "y": 923.43985289174907
+            "x": 3316.6513770172737,
+            "y": 1348.9578010939888
+          },
+          "nodeIndex": "D_Region",
+          "nodeLineageTag": "ef519d31-0fbc-4228-822d-acfb88912c4e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 3187.0470286036439,
+            "y": 1141.7578855862905
+          },
+          "nodeIndex": "D_Severity",
+          "nodeLineageTag": "0f21fbda-18eb-4013-a7f4-b67754e29846",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2937.319333753393,
+            "y": 1586.2735980497544
+          },
+          "nodeIndex": "F_BilateralTradeFlow",
+          "nodeLineageTag": "67c0bb3f-6846-46cf-8778-23e75279a04c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2248.8320793993271,
+            "y": 1541.1046012872082
           },
           "nodeIndex": "F_IndustryExposure",
           "nodeLineageTag": "82416328-8256-4fed-8067-f38b1f3fb630",
@@ -123,12 +123,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 13
         },
         {
           "location": {
-            "x": 3023.3418606119135,
-            "y": 561.1887625683853
+            "x": 2855.9649290838338,
+            "y": 1249.9664833857576
           },
           "nodeIndex": "F_DisruptionEvent",
           "nodeLineageTag": "84183327-63b8-4cba-80e0-924ecc2d8352",
@@ -136,11 +136,76 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 9
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1431.0799400097928,
+            "y": 659.48848923951778
+          },
+          "nodeIndex": "P_3B_MatrixMetric",
+          "nodeLineageTag": "f3b10000-0001-4000-8000-000000000001",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1398.1754560946861,
+            "y": 957.13523960512794
+          },
+          "nodeIndex": "P4_CondHistogram",
+          "nodeLineageTag": "512783e4-c708-4b9e-806a-886b8e558208",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1384.3871961005932,
+            "y": 1363.9213999533583
+          },
+          "nodeIndex": "P4_DecisionMatrix",
+          "nodeLineageTag": "8cfa8b0a-da92-48b1-888d-731ec711fefd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 2597.7917323935681,
+            "y": 894.67190145960012
+          },
+          "nodeIndex": "P4_RollingContext",
+          "nodeLineageTag": "21a96038-7f85-4942-93c7-76a98a1bf339",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2216.2641809166807,
+            "y": 685.22205081829088
+          },
+          "nodeIndex": "P4_SignalScreening",
+          "nodeLineageTag": "b0128c49-936c-4e12-83d0-e66f55821878",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 70.955543900969175,
+      "zoomValue": 60,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

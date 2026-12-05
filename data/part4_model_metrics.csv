@@ -1,0 +1,5 @@
+model_name,split,mae,rmse,mape_pct,r2
+Naive (y_t),Test,562.22,857.71,12.73,0.886
+Ensemble Residual,Test,602.13,951.8,13.36,0.8596
+LightGBM Residual,Test,594.03,949.07,13.09,0.8604
+XGBoost Residual,Test,610.22,955.88,13.63,0.8584

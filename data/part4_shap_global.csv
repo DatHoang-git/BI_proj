@@ -1,0 +1,17 @@
+feature_name,mean_abs_shap,direction
+container_rate_lag1,1982.9304,Positive
+air_cargo_rate_lag1,88.7819,Positive
+container_yoy_pct_lag1,49.4148,Negative
+container_rate_lag12,45.7079,Positive
+container_rate_roll_std_3,43.0584,Negative
+container_rate_lag3,39.6741,Positive
+on_time_delivery_pct_lag1,24.9603,Negative
+container_rate_lag2,9.5901,Positive
+bulk_carrier_rate_lag1,7.8153,Positive
+month_cos,7.1011,Positive
+month_sin,6.3334,Positive
+tanker_rate_lag1,5.7377,Positive
+bdi_mom_change_pct_lag1,4.5338,Positive
+supply_chain_pressure_lag1,3.6676,Positive
+baltic_dry_index_lag1,1.6201,Positive
+container_rate_roll_mean_3,1.3102,Negative

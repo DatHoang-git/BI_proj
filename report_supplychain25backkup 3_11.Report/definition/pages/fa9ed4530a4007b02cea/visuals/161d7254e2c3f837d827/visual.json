@@ -4,10 +4,10 @@
   "position": {
     "x": 880.54540277056572,
     "y": 513.9603678453575,
-    "z": 5,
+    "z": 4000,
     "height": 566.0396321546425,
     "width": 1039.4545972294343,
-    "tabOrder": 5
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "barChart",
@@ -358,118 +358,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "57364bb9a377a88da707",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D_Industry"
-              }
-            },
-            "Property": "industry"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b8c84625d57c322a173a",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Pts_Vulnerability"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3d53a92bcae28c397a4a",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Pts_Inventory"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "cedf52a938bef932ee30",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Pts_Supplier_HHI"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "37c218c9f4bcace75c39",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Pts_Low_JIT"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "8a7bfb8f5a7eedd32054",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Pts_Nearshoring"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

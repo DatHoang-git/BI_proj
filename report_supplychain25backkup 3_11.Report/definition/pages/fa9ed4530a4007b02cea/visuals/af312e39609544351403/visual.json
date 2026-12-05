@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 514.58148377694772,
-    "z": 4,
+    "z": 3000,
     "height": 563.98130621953464,
     "width": 880.96350022613444,
-    "tabOrder": 4
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -311,80 +311,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9b055542d48dc043b847",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D_Industry"
-              }
-            },
-            "Property": "industry"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8b2f0a6c3694c1336ebd",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "supplier_concentration_hhi"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "18e5f9c8ce505df4f5af",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "overall_vulnerability"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c816021ccd20ceebb8fd",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "F_IndustryExposure"
-                  }
-                },
-                "Property": "Resilience_Score"
-              }
-            },
-            "Function": 1
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

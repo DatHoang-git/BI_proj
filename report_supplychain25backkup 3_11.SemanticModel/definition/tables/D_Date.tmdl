@@ -1,5 +1,6 @@
 table D_Date
 	lineageTag: 1b4e06d9-a547-4213-992d-8d1ea85997bd
+	dataCategory: Time
 
 	column k_date
 		dataType: int64
@@ -12,15 +13,11 @@ table D_Date
 
 	column full_date
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 68427b4c-e0c5-4c9b-aef2-e4a5bea79b58
 		summarizeBy: none
 		sourceColumn: full_date
-
-		variation Variation
-			isDefault
-			relationship: e7b293dd-149a-46ad-b47d-6dda8b101e20
-			defaultHierarchy: LocalDateTable_fcc5b705-2422-4dad-9f5e-871648df7459.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -75,6 +72,9 @@ table D_Date
 		lineageTag: f72837cc-71db-46d5-b807-46c1f04696fc
 		summarizeBy: none
 		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -96,13 +96,44 @@ table D_Date
 
 		annotation SummarizationSetBy = Automatic
 
+	column YearMonth
+		dataType: string
+		lineageTag: 9b2f7e42-4e19-4c72-8c53-04d8b3e82b1a
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f8a2c17-7a35-48cb-b592-21e9b1d45e3a
+		summarizeBy: sum
+		sourceColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: yyyy-MM
+		lineageTag: 3a7b9c1d-5e2f-4a8b-9c0d-1e2f3a4b5c6d
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition D_Date = m
 		mode: import
 		queryGroup: Dimensions
 		source =
 				let
 				    StartDate = #date(2000, 1, 1),
-				    EndDate = #date(2025, 4, 1),
+				    EndDate = #date(2026, 12, 31),
 				
 				    NumberOfDays =
 				        Duration.Days(EndDate - StartDate) + 1,
@@ -201,9 +232,33 @@ table D_Date
 				            Int64.Type
 				        ),
 				
+				    AddYearMonth =
+				        Table.AddColumn(
+				            AddYear,
+				            "YearMonth",
+				            each Date.ToText([full_date], "yyyy-MM"),
+				            type text
+				        ),
+				
+				    AddYearMonthSort =
+				        Table.AddColumn(
+				            AddYearMonth,
+				            "YearMonthSort",
+				            each Date.Year([full_date]) * 100 + Date.Month([full_date]),
+				            Int64.Type
+				        ),
+				
+				    AddMonthStart =
+				        Table.AddColumn(
+				            AddYearMonthSort,
+				            "MonthStart",
+				            each #date(Date.Year([full_date]), Date.Month([full_date]), 1),
+				            type date
+				        ),
+				
 				    ReorderedColumns =
 				        Table.ReorderColumns(
-				            AddYear,
+				            AddMonthStart,
 				            {
 				                "date_key",
 				                "full_date",
@@ -214,7 +269,10 @@ table D_Date
 				                "month",
 				                "month_name",
 				                "quarter",
-				                "year"
+				                "year",
+				                "YearMonth",
+				                "YearMonthSort",
+				                "MonthStart"
 				            }
 				        ),
 				    #"Renamed Columns" = Table.RenameColumns(ReorderedColumns,{{"date_key", "k_date"}})

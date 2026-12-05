@@ -1,0 +1,34 @@
+table P_3B_MatrixMetric
+	lineageTag: f3b10000-0001-4000-8000-000000000001
+
+	column 'Metric Name'
+		dataType: string
+		lineageTag: f3b10000-0002-4000-8000-000000000001
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f3b10000-0002-4000-8000-000000000002
+		summarizeBy: none
+		sourceColumn: [Value2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition P_3B_MatrixMetric = calculated
+		mode: import
+		source =
+				{
+				    ("Thị phần nhập khẩu (%)", 0),
+				    ("Rủi ro tập trung", 1)
+				}
+
+	annotation PBI_Id = f3b10000000540008000000000000001
+

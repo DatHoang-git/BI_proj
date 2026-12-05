@@ -1,0 +1,5 @@
+model_name,split,mae,rmse,mape_pct,sarima_order,aicc,ljung_box_pvalue
+SARIMA (Log),Train (2000-2021),271.15,408.64,9.35,"SARIMA(1, 1, 2)(1, 0, 0, 12)",-371.37,0.4471
+SARIMA (Log),Test (2022-2024),7605.13,8068.61,230.6,"SARIMA(1, 1, 2)(1, 0, 0, 12)",-371.37,0.0
+Seasonal Naive (s=12),Test (2022-2024),3108.06,4057.85,84.23,Naive(s=12),,
+SARIMA (Log) - Full Refit,Full (2000-2024),308.89,496.74,9.92,"SARIMA(1, 1, 2)(1, 0, 0, 12)",-386.38,0.0658

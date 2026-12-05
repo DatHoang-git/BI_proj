@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 538.35866261398178,
-    "z": 3,
+    "z": 3000,
     "height": 541.27659574468089,
     "width": 907.47720364741645,
-    "tabOrder": 3
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -301,20 +301,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "ee19d8b1473bae8abbc9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "F_BilateralTradeFlow"
-              }
-            },
-            "Property": "total_trade_value_bn"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

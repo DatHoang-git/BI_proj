@@ -4,10 +4,10 @@
   "position": {
     "x": 907.47720364741645,
     "y": 539.81762917933133,
-    "z": 1,
+    "z": 1000,
     "height": 539.81762917933133,
     "width": 1012.5227963525836,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -232,51 +232,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "eaed27f31131df8b27dc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "D_Date"
-              }
-            },
-            "Property": "year"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "64ab9e1f7280d3dd3746",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "F_BilateralTradeFlow"
-              }
-            },
-            "Property": "total_trade_value_bn"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c99ffcd3b80f76169403",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "F_BilateralTradeFlow"
-              }
-            },
-            "Property": "weighted_tariff_rate_pct"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

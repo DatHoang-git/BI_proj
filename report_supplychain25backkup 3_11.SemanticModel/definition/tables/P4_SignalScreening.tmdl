@@ -1,0 +1,68 @@
+table P4_SignalScreening
+	lineageTag: b0128c49-936c-4e12-83d0-e66f55821878
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 21257817-1d46-49f4-b2f0-15b661759a95
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column signal_label
+		dataType: string
+		lineageTag: 2c54f2ab-31c5-4caf-8740-4d9449fc04b6
+		summarizeBy: none
+		sourceColumn: signal_label
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column rho
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: fde86f70-eed1-4ce2-a69c-45aa306763cb
+		summarizeBy: none
+		sourceColumn: rho
+
+		annotation SummarizationSetBy = User
+
+	column ci_lo
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 8264333b-42cd-4472-9cc5-a51e5577c286
+		summarizeBy: sum
+		sourceColumn: ci_lo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_hi
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 5bb487dc-2a5e-414e-857f-c26174742d44
+		summarizeBy: sum
+		sourceColumn: ci_hi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition P4_SignalScreening = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\P4_SignalScreening.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {
+				        {"sort_order", Int64.Type}, {"signal_label", type text}, {"rho", type number},
+				        {"spread_pct", type number}, {"ci_lo", type number}, {"ci_hi", type number},
+				        {"status", type text}
+				    }, "en-US"),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"status", "spread_pct"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table P4_CondHistogram
+	lineageTag: d8a4e60e-bc49-49c2-b76f-a463cca6c1b9
+
+	column bin_mid
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 039cf753-5233-4b5d-a786-c9a5e4604eff
+		summarizeBy: none
+		sourceColumn: bin_mid
+
+		annotation SummarizationSetBy = User
+
+	column count_current
+		dataType: int64
+		formatString: 0
+		lineageTag: fab3b807-c536-466e-9b30-faf39197fa30
+		summarizeBy: sum
+		sourceColumn: count_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_current
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fddbb7ce-dcee-4181-84d8-dd3ab4e2fe2e
+		summarizeBy: sum
+		sourceColumn: pct_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column tail_zone
+		dataType: string
+		lineageTag: 3376a645-5026-4fda-a289-e418b3fff3ac
+		summarizeBy: none
+		sourceColumn: tail_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition P4_CondHistogram = m
+		mode: import
+		queryGroup: Fact
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\P4_CondHistogram.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {
+				        {"bin_mid", type number}, {"count_current", Int64.Type},
+				        {"pct_current", type number}, {"tail_zone", type text}
+				    }, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -4,6 +4,7 @@ model Model
 	sourceQueryCulture: vi-VN
 	valueFilterBehavior: independent
 	dataAccessOptions
+		fastCombine
 		legacyRedirects
 		returnErrorValuesAsNull
 
@@ -23,17 +24,15 @@ queryGroup Dimensions
 
 	annotation PBI_QueryGroupOrder = 0
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["shipping_rates","trade_flows","tariff_timeline","port_congestion","industry_exposure","disruption_events","commodity_prices_supply_chain","F_IndustryExposure","F_MonthlySupplyChainCondition","F_BilateralTradeFlow","F_DisruptionEvent_temp","trade_flows (2)","D_Severity","D_DisruptionType","D_Date","D_Industry","D_TradingEntity","D_Region","F_DisruptionEvent"]
+annotation PBI_QueryOrder = ["shipping_rates","trade_flows","tariff_timeline","port_congestion","industry_exposure","disruption_events","commodity_prices_supply_chain","F_IndustryExposure","F_MonthlySupplyChainCondition","F_BilateralTradeFlow","P4_RollingContext","P4_DecisionMatrix","P4_CondHistogram","F_DisruptionEvent_temp","trade_flows (2)","D_Severity","D_DisruptionType","D_Date","D_Industry","D_TradingEntity","D_Region","F_DisruptionEvent","DataFolder","P4_SignalScreening","F_P4_val","F_P4_metrics","F_P4_SHAP_global","F_P4_SHAP_local"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table DateTableTemplate_737ed324-46a9-46ce-9ccf-7ccd0d3aeb06
 ref table F_MonthlySupplyChainCondition
 ref table D_DisruptionType
 ref table D_Date
-ref table LocalDateTable_fcc5b705-2422-4dad-9f5e-871648df7459
 ref table D_Industry
 ref table D_TradingEntity
 ref table F_IndustryExposure
@@ -41,6 +40,11 @@ ref table F_BilateralTradeFlow
 ref table D_Severity
 ref table D_Region
 ref table F_DisruptionEvent
+ref table P_3B_MatrixMetric
+ref table P4_RollingContext
+ref table P4_DecisionMatrix
+ref table P4_CondHistogram
+ref table P4_SignalScreening
 
 ref cultureInfo en-US
 
